@@ -3,7 +3,7 @@
 #   bash new_video.sh <style> <short-name> [--dir <parent>]     → ~/faceless-shorts/<short-name>/
 #   bash new_video.sh --list                                    the styles
 set -eu
-SKILL="$(cd "$(dirname "$0")/.." && pwd)"
+SKILL="$(cd "$(dirname "$0")/.." && (pwd -W 2>/dev/null || pwd))"
 if [ "${1:-}" = "--list" ]; then for d in "$SKILL"/styles/*/; do echo "$(basename "$d")"; done; exit 0; fi
 USAGE="usage: new_video.sh <style> <short-name> [--dir <parent>]   (styles: $(ls "$SKILL/styles" | tr '\n' ' '))"
 STYLE="${1:?$USAGE}"; NAME="${2:?$USAGE}"; shift 2
